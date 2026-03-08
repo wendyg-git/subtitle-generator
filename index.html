@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>图片字幕生成器</h1>
+        <div class="controls">
+            <div class="control-group">
+                <label for="image-loader" class="file-upload-btn">点击上传</label>
+                <input type="file" id="image-loader" name="image-loader" accept="image/png, image/jpeg, image/webp">
+                <span id="file-name-display">未上传</span>
+            </div>
+            <div class="control-group">
+                <label for="line-height">字幕高度(px):</label>
+                <input type="number" id="line-height" value="80">
+                <label for="font-size">字体大小(px):</label>
+                <input type="number" id="font-size" value="65">
+                <label for="font-color">字体颜色:</label>
+                <input type="color" id="font-color" value="#FFFFFF">
+                <label for="stroke-color">轮廓颜色:</label>
+                <input type="color" id="stroke-color" value="#000000">
+            </div>
+            <div class="control-group">
+                <textarea id="subtitle-text" rows="4" placeholder="在此处输入字幕，每行一条..."></textarea>
+            </div>
+            <div class="control-group">
+                <label for="watermark-text">水印文字 (15字内):</label>
+                <input type="text" id="watermark-text" maxlength="15" placeholder="输入水印...">
+                <label for="watermark-font-size">大小(px):</label>
+                <input type="number" id="watermark-font-size" value="45">
+            </div>
+            <div class="control-group">
+                <button id="generate-btn">生成字幕图片</button>
+                <button id="save-btn">保存图片</button>
+            </div>
+        </div>
+        <div class="preview">
+            <canvas id="canvas"></canvas>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <p id="visits-display"></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
